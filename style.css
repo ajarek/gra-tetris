@@ -1,0 +1,252 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter,
+    Segoe UI,
+    system-ui,
+    sans-serif;
+  background: #080b17;
+  color: #eef4ff;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    #20244b 0%,
+    #10152c 40%,
+    #080b17 78%
+  );
+}
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px 20px 12px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo {
+  font-size: 38px;
+  color: #42f0e2;
+  text-shadow: 0 0 20px #28d5cf;
+}
+h1 {
+  font-size: clamp(22px, 4vw, 36px);
+  letter-spacing: 0.13em;
+  line-height: 1;
+  margin: 0;
+  font-weight: 900;
+}
+small,
+label,
+.eyebrow {
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.17em;
+  color: #9faed2;
+}
+small {
+  display: block;
+  margin-top: 5px;
+}
+button {
+  font: inherit;
+  font-weight: 700;
+  color: #eaf4ff;
+  background: #202a46;
+  border: 1px solid #49587b;
+  border-radius: 12px;
+  padding: 10px 15px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:hover,
+button:focus-visible {
+  border-color: #52f5df;
+  outline: 2px solid #52f5df;
+  outline-offset: 2px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(100px, 160px) minmax(
+      0,
+      min(42vh, 300px)
+    ) minmax(100px, 160px);
+  gap: 18px;
+  justify-content: center;
+  align-items: start;
+}
+.left,
+.right {
+  display: grid;
+  gap: 12px;
+}
+.panel {
+  background: linear-gradient(145deg, #222b48, #131b32);
+  border: 1px solid #374665;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 25px #0003;
+}
+.panel label,
+.panel strong {
+  display: block;
+}
+.panel strong {
+  font-size: clamp(20px, 4vw, 32px);
+  font-variant-numeric: tabular-nums;
+  margin: 3px 0 14px;
+  color: #fff;
+}
+.panel strong:last-child {
+  margin-bottom: 0;
+}
+.arena {
+  position: relative;
+  border: 2px solid #516186;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0b1021;
+  box-shadow: 0 0 28px #4e70ef30;
+}
+#board {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1/2;
+}
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #080e22b8;
+  text-align: center;
+  padding: 15px;
+  backdrop-filter: blur(3px);
+}
+#overlay[hidden] {
+  display: none;
+}
+h2 {
+  font-size: clamp(23px, 5vw, 36px);
+  margin: 8px 0;
+}
+p {
+  font-size: 14px;
+  color: #c1cde7;
+}
+.primary {
+  background: #45e7d5;
+  color: #072622;
+  border: 0;
+  padding: 12px 24px;
+}
+.preview canvas {
+  width: 100%;
+  display: block;
+}
+.touch {
+  display: none;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.touch button {
+  font-size: 22px;
+  min-width: 42px;
+  padding: 10px;
+}
+footer {
+  text-align: center;
+  color: #a8b7d4;
+  font-size: 12px;
+  margin: 18px 0;
+}
+i {
+  color: #45e7d5;
+}
+@media (max-width: 600px) {
+  main {
+    padding: 10px 10px max(10px, env(safe-area-inset-bottom));
+  }
+  header {
+    margin-bottom: 10px;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 76px;
+    gap: 8px;
+    max-width: 390px;
+    margin: auto;
+  }
+  .arena {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .left {
+    grid-column: 1/-1;
+    grid-row: 1;
+    display: none;
+  }
+  .right {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 8px;
+  }
+  .panel {
+    padding: 7px;
+    border-radius: 10px;
+  }
+  label {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+  .right button {
+    padding: 8px 3px;
+    font-size: 12px;
+  }
+  .touch {
+    display: flex;
+  }
+  footer {
+    font-size: 10px;
+    margin: 8px 0;
+  }
+  .mobileStats {
+    display: block;
+  }
+}
+@media (pointer: coarse) {
+  .touch {
+    display: flex;
+  }
+}
+#stats {
+  display: none;
+}
+@media (max-width: 600px) {
+  #stats {
+    display: flex;
+    justify-content: space-around;
+    max-width: 390px;
+    margin: 0 auto 8px;
+    color: #adbfdf;
+    font-size: 12px;
+  }
+  #stats b {
+    color: white;
+  }
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Neon Stack</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <span class="logo">▦</span>
+          <div>
+            <h1>NEON STACK</h1>
+            <small>ARCADE / 01</small>
+          </div>
+        </div>
+        <button id="sound" aria-label="Przełącz dźwięk">♫ Dźwięk</button>
+      </header>
+      <section class="layout">
+        <aside class="left">
+          <div class="panel">
+            <label>PUNKTY</label><strong id="score">0</strong
+            ><label>REKORD</label><strong id="best">0</strong>
+          </div>
+          <div class="panel">
+            <label>POZIOM</label><strong id="level">1</strong
+            ><label>LINIE</label><strong id="lines">0</strong>
+          </div>
+        </aside>
+        <div class="arena">
+          <canvas
+            id="board"
+            width="300"
+            height="600"
+            aria-label="Plansza Tetris"
+          ></canvas>
+          <div id="overlay">
+            <div>
+              <span class="eyebrow">NEON ARCADE</span>
+              <h2 id="message">Gotowy?</h2>
+              <p id="hint">Ułóż pełne linie i pobij rekord.</p>
+              <button id="start" class="primary">Zagraj →</button>
+            </div>
+          </div>
+        </div>
+        <aside class="right">
+          <div class="panel preview">
+            <label>NASTĘPNY</label
+            ><canvas id="next" width="120" height="96"></canvas>
+          </div>
+          <div class="panel preview">
+            <label>REZERWA</label
+            ><canvas id="hold" width="120" height="96"></canvas>
+          </div>
+          <button id="pause">Ⅱ Pauza</button>
+        </aside>
+      </section>
+      <div class="touch">
+        <button data-act="left">←</button><button data-act="right">→</button
+        ><button data-act="rotate">↻</button><button data-act="down">↓</button
+        ><button data-act="drop">⤓</button><button data-act="hold">H</button>
+      </div>
+      <footer>
+        ← → ruch <i>·</i> ↑ obrót <i>·</i> ↓ przyspiesz <i>·</i> Spacja zrzut
+        <i>·</i> C rezerwa <i>·</i> P pauza
+      </footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
