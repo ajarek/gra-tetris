@@ -286,22 +286,33 @@
     }
   }
   function block(c, x, y, s, id, alpha = 1) {
-    let col = colors[id]
+    const col = colors[id], gap = s * 0.045, d = s * 0.22
+    const l = x + gap, r = x + s - gap - d, top = y + gap + d, bottom = y + s - gap
+    function face(points, fill) {
+      c.beginPath()
+      c.moveTo(...points[0])
+      points.slice(1).forEach(p => c.lineTo(...p))
+      c.closePath()
+      c.fillStyle = fill
+      c.fill()
+      c.strokeStyle = "#10152b88"
+      c.lineWidth = Math.max(0.7, s * 0.025)
+      c.stroke()
+    }
     c.save()
     c.globalAlpha = alpha
-    c.fillStyle = col
-    c.beginPath()
-    c.roundRect(x + 1.5, y + 1.5, s - 3, s - 3, Math.max(3, s * 0.15))
-    c.fill()
-    c.fillStyle = "#ffffff55"
-    c.beginPath()
-    c.roundRect(x + 4, y + 4, s - 8, Math.max(2, s * 0.19), 3)
-    c.fill()
-    c.fillStyle = "#00000030"
-    c.fillRect(x + 5, y + s - 7, s - 10, 3)
+    face([[l,top],[l+d,top-d],[r+d,top-d],[r,top]], col)
+    face([[l,top],[l+d,top-d],[r+d,top-d],[r,top]], "#ffffff55")
+    face([[r,top],[r+d,top-d],[r+d,bottom-d],[r,bottom]], col)
+    face([[r,top],[r+d,top-d],[r+d,bottom-d],[r,bottom]], "#090d30aa")
+    face([[l,top],[r,top],[r,bottom],[l,bottom]], col)
+    const shine = c.createLinearGradient(l, top, r, bottom)
+    shine.addColorStop(0, "#ffffff44")
+    shine.addColorStop(0.55, "#ffffff00")
+    shine.addColorStop(1, "#10123b55")
+    face([[l,top],[r,top],[r,bottom],[l,bottom]], shine)
     c.restore()
-  }
-  function drawM(c, m, x, y, s, id, alpha) {
+  }  function drawM(c, m, x, y, s, id, alpha) {
     m.forEach((r, dy) =>
       r.forEach((v, dx) => {
         if (v) block(c, (x + dx) * s, (y + dy) * s, s, id, alpha)
@@ -327,7 +338,26 @@
         down(false)
       }
     }
-    ctx.clearRect(0, 0, 300, 600)
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    ctx.clearRect(0, 0, board.width, board.height)
+    ctx.fillStyle = "#10172c"
+    ctx.fillRect(0, 0, board.width, board.height)
+    function wall(points, color) {
+      ctx.beginPath()
+      ctx.moveTo(...points[0])
+      points.slice(1).forEach(p => ctx.lineTo(...p))
+      ctx.closePath()
+      ctx.fillStyle = color
+      ctx.fill()
+      ctx.strokeStyle = "#49648a"
+      ctx.lineWidth = 1
+      ctx.stroke()
+    }
+    wall([[18,24],[30,12],[330,12],[318,24]], "#354769")
+    wall([[318,24],[330,12],[330,612],[318,624]], "#202f50")
+    wall([[18,624],[30,612],[330,612],[318,624]], "#293958")
+    ctx.save()
+    ctx.translate(18,24)
     ctx.fillStyle = "#0b1021"
     ctx.fillRect(0, 0, 300, 600)
     ctx.strokeStyle = "#26314a"
@@ -369,6 +399,7 @@
       ctx.fillStyle = "#ffffff33"
       ctx.fillRect(0, 0, 300, 600)
     }
+    ctx.restore()
     preview("next", queue[0])
     preview("hold", held)
     requestAnimationFrame(frame)
@@ -416,3 +447,5 @@
   update()
   requestAnimationFrame(frame)
 })()
+
+

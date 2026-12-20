@@ -82,7 +82,7 @@ button:focus-visible {
   display: grid;
   grid-template-columns: minmax(100px, 160px) minmax(
       0,
-      min(42vh, 300px)
+      min(46vh, 348px)
     ) minmax(100px, 160px);
   gap: 18px;
   justify-content: center;
@@ -125,7 +125,7 @@ button:focus-visible {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1/2;
+  aspect-ratio: 348/636;
 }
 #overlay {
   position: absolute;
@@ -250,3 +250,4 @@ i {
     color: white;
   }
 }
+
